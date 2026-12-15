@@ -1,0 +1,135 @@
+/* Colores de la marca: cámbialos aquí y se aplican a toda la página */
+:root {
+  --gold: #b0852f;
+  --gold-dark: #8a6420;
+  --text: #1a1a1a;
+  --muted: #6b6255;
+  --bg: #ffffff;
+  --border: #e4d6b8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Lato", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 32px 20px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+header { text-align: center; }
+
+.logo {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.tagline {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.3rem;
+  line-height: 1.35;
+  color: var(--muted);
+  margin: 12px auto 0;
+  max-width: 340px;
+}
+
+.tagline::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 1px;
+  background: var(--gold);
+  margin: 20px auto 0;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 14px 20px;
+  border: 1.5px solid var(--gold);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: .02em;
+  text-decoration: none;
+  transition: background .2s, color .2s, transform .2s, box-shadow .2s;
+}
+
+.button svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: var(--gold);
+  transition: fill .2s;
+}
+
+.button:hover,
+.button:focus-visible {
+  background: var(--gold);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(176, 133, 47, .25);
+}
+.button:hover svg,
+.button:focus-visible svg { fill: #fff; }
+
+.button:focus-visible { outline: 2px solid var(--gold-dark); outline-offset: 3px; }
+
+/* Botón principal (WhatsApp) relleno en dorado */
+.button-primary {
+  background: linear-gradient(135deg, #c9a24a, var(--gold) 55%, var(--gold-dark));
+  border-color: transparent;
+  color: #fff;
+}
+.button-primary svg { fill: #fff; }
+.button-primary:hover,
+.button-primary:focus-visible { background: var(--gold-dark); }
+
+footer {
+  margin-top: auto;
+  padding-top: 40px;
+  text-align: center;
+  font-size: .8rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+  .button:hover { transform: none; }
+}
